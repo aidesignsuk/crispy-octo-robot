@@ -3,48 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Homepage</title>
-    <style>
+    <title>AI Designs | Minimalist Creative Studio</title>    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet">    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --accent-color: #00ffcc;
+            --text-color: #ffffff;
+            --secondary-text: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;        }
+
+        /* Subtle background glow */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-color);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
             text-align: center;
+            padding: 2rem;
         }
+
         h1 {
-            color: #333;
-            margin-bottom: 20px;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            background: linear-gradient(to bottom, #fff, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        p {
-            color: #666;
-            line-height: 1.6;
+
+        .contact-info {
+            font-size: clamp(1rem, 2vw, 1.25rem);            font-weight: 300;
+            color: var(--secondary-text);
         }
-        .links {
-            margin-top: 30px;
-        }
-        .links a {
-            display: inline-block;
-            margin: 10px;
-            padding: 10px 20px;
-            background: #0077ff;
-            color: white;
+
+        .email-link {
+            color: var(--accent-color);
             text-decoration: none;
-            border-radius: 5px;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
         }
-        .links a:hover {
-            background: #0056b3;
+
+        .email-link:hover {
+            border-bottom: 1px solid var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 { letter-spacing: -1px; }
         }
     </style>
 </head>
 <body>
-    <h1>Welcome to My Homepage</h1>
-    <p>This is my personal homepage hosted on Cloudflare.</p>
-    
-    <div class="links">
-        <a href="#">Link 1</a>
-        <a href="#">Link 2</a>
-        <a href="#">Link 3</a>
-    </div>
+
+    <main class="container">
+        <h1>Welcome to AI Designs</h1>
+        <p class="contact-info">
+            For inquiries: 
+            <a href="mailto:aidesigns.uk@mail.com" class="email-link">aidesigns.uk@mail.com</a>
+        </p>
+    </main>
+
 </body>
 </html>
